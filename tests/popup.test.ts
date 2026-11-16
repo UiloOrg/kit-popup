@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { UPopup } from '../src';
 
@@ -22,7 +22,13 @@ const mountPopup = (props: Record<string, unknown> = {}) => {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+beforeEach(() => {
+  document.body.tabIndex = -1;
+  document.body.focus();
+});
+
 afterEach(() => {
+  document.body.removeAttribute('tabindex');
   wrappers.splice(0).forEach((wrapper) => wrapper.unmount());
   targets.splice(0).forEach((target) => target.remove());
   document.body.innerHTML = '';
