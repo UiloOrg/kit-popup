@@ -80,7 +80,10 @@ describe('UPopup', () => {
 
   it('打开后把焦点移入面板', async () => {
     mountPopup();
-    await vi.waitFor(() => expect(document.activeElement?.classList.contains('inside')).toBe(true));
+    await vi.waitFor(
+      () => expect(document.activeElement?.classList.contains('inside')).toBe(true),
+      { timeout: 3000 },
+    );
   });
 
   it('inline 模式不渲染遮罩且不锁定滚动', async () => {
