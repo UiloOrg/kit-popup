@@ -5,21 +5,25 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { UPopup } from '../src';
 
 const targets: HTMLElement[] = [];
+const wrappers: ReturnType<typeof mount>[] = [];
 
 const mountPopup = (props: Record<string, unknown> = {}) => {
   const target = document.createElement('div');
   document.body.appendChild(target);
   targets.push(target);
-  return mount(UPopup, {
+  const wrapper = mount(UPopup, {
     props: { open: true, appendTo: target, label: '示例弹层', ...props },
     slots: { default: () => h('button', { class: 'inside' }, '内容') },
     attachTo: document.body,
   });
+  wrappers.push(wrapper);
+  return wrapper;
 };
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 afterEach(() => {
+  wrappers.splice(0).forEach((wrapper) => wrapper.unmount());
   targets.splice(0).forEach((target) => target.remove());
   document.body.innerHTML = '';
   document.body.style.overflow = '';
@@ -80,5 +84,16 @@ describe('UPopup', () => {
     await nextTick();
     expect(document.querySelector('.u-popup__mask')).toBeNull();
     expect(document.body.style.overflow).toBe('');
+  });
+});
+
+describe('UPopup 过渡事件', () => {
+  it('关闭后发出 closed 供函数式层卸载', async () => {
+    const wrapper = mountPopup();
+    await nextTick();
+    await wrapper.setProps({ open: false });
+    await nextTick();
+    await flush();
+    expect(wrapper.emitted('closed')).toHaveLength(1);
   });
 });

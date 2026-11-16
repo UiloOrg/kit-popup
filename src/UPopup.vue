@@ -27,11 +27,34 @@ const to = computed(() => {
   void targetVersion.value;
   return resolveOverlayContainer('popup', props.appendTo);
 });
+const popupRoot = ref<HTMLElement | null>(null);
 const panel = ref<HTMLElement | null>(null);
 let restoreTarget: HTMLElement | null = null;
 let closing = false;
+let closedEmitted = false;
+let closedTimer: ReturnType<typeof setTimeout> | null = null;
 
 useScrollLock(computed(() => props.open && props.lockScroll && !props.inline));
+
+const emitClosed = (): void => {
+  if (closedEmitted) return;
+  closedEmitted = true;
+  if (closedTimer) clearTimeout(closedTimer);
+  closedTimer = null;
+  emit('closed');
+};
+
+const transitionDuration = (element: HTMLElement | null): number => {
+  if (!element) return 0;
+  const raw = getComputedStyle(element).transitionDuration || '0s';
+  return Math.max(
+    ...raw.split(',').map((value) => {
+      const trimmed = value.trim();
+      const amount = Number.parseFloat(trimmed) || 0;
+      return trimmed.endsWith('ms') ? amount : amount * 1000;
+    }),
+  );
+};
 
 const requestClose = async (): Promise<void> => {
   if (closing) return;
@@ -49,9 +72,7 @@ const requestClose = async (): Promise<void> => {
 const focusables = (): HTMLElement[] => {
   const root = panel.value;
   if (!root) return [];
-  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-    (element) => element.offsetParent !== null || element === document.activeElement,
-  );
+  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)];
 };
 
 const onTab = (event: KeyboardEvent): void => {
@@ -91,7 +112,10 @@ const onBackdrop = (): void => {
 watch(
   () => props.open,
   async (open) => {
-    if (open) targetVersion.value += 1;
+    if (open) {
+      targetVersion.value += 1;
+      closedEmitted = false;
+    }
     if (props.inline || typeof document === 'undefined') return;
     if (open) {
       restoreTarget = document.activeElement as HTMLElement | null;
@@ -102,25 +126,33 @@ watch(
       document.removeEventListener('keydown', onKeydown);
       restoreTarget?.focus?.();
       restoreTarget = null;
+      await nextTick();
+      const duration = transitionDuration(popupRoot.value);
+      if (duration <= 0) emitClosed();
+      else closedTimer = setTimeout(emitClosed, duration + 50);
     }
   },
   { immediate: true },
 );
 
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown);
+  if (closedTimer) clearTimeout(closedTimer);
+});
 
 defineExpose({ requestClose });
 </script>
 
 <template>
-  <Teleport :to="to" :disabled="inline">
+  <Teleport :to="to" :disabled="inline === true">
     <Transition
       :name="`u-popup-${position}`"
       @after-enter="emit('opened')"
-      @after-leave="emit('closed')"
+      @after-leave="emitClosed"
     >
       <div
         v-if="open || inline"
+        ref="popupRoot"
         class="u-popup"
         :class="[`u-popup--${position}`, { 'is-inline': inline }]"
         @mousedown.self="onBackdrop"
