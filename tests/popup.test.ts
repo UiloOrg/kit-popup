@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { UPopup } from '../src';
 
@@ -74,9 +74,7 @@ describe('UPopup', () => {
 
   it('打开后把焦点移入面板', async () => {
     mountPopup();
-    await nextTick();
-    await flush();
-    expect(document.activeElement?.classList.contains('inside')).toBe(true);
+    await vi.waitFor(() => expect(document.activeElement?.classList.contains('inside')).toBe(true));
   });
 
   it('inline 模式不渲染遮罩且不锁定滚动', async () => {
