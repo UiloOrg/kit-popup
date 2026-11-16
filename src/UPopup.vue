@@ -22,6 +22,11 @@ defineSlots<Slots>();
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const panelStyle = computed(() =>
+  props.width === undefined
+    ? undefined
+    : { width: typeof props.width === 'number' ? `${props.width}px` : props.width },
+);
 const targetVersion = ref(0);
 const to = computed(() => {
   void targetVersion.value;
@@ -84,8 +89,9 @@ const onTab = (event: KeyboardEvent): void => {
     root.focus();
     return;
   }
-  const first = items[0]!;
-  const last = items[items.length - 1]!;
+  const [first] = items;
+  const last = items.at(-1);
+  if (!first || !last) return;
   const active = document.activeElement;
   if (event.shiftKey && (active === first || active === root)) {
     event.preventDefault();
@@ -162,6 +168,7 @@ defineExpose({ requestClose });
           ref="panel"
           class="u-popup__panel"
           :class="[`u-popup__panel--${size}`, panelClass]"
+          :style="panelStyle"
           :role="role"
           :aria-modal="trapFocus && role === 'dialog' ? 'true' : undefined"
           :aria-labelledby="labelledby"

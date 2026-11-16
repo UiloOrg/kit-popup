@@ -11,67 +11,69 @@ export interface Props {
   /** 是否打开。 */
   open: boolean;
   /** 挂载位置；默认使用全局 overlay 容器。 */
-  appendTo?: OverlayTarget;
+  appendTo?: OverlayTarget | undefined;
   /**
    * 面板位置。
    * @default 'center'
    */
-  position?: PopupPosition;
+  position?: PopupPosition | undefined;
   /**
    * 面板尺寸；`auto` 由内容决定。
    * @default 'md'
    */
-  size?: PopupSize;
+  size?: PopupSize | undefined;
+  /** 面板宽度，覆盖尺寸预设；数字按像素处理。 */
+  width?: string | number | undefined;
   /**
    * 是否渲染遮罩。
    * @default true
    */
-  mask?: boolean;
+  mask?: boolean | undefined;
   /**
    * 点击遮罩关闭。
    * @default true
    */
-  closeOnBackdrop?: boolean;
+  closeOnBackdrop?: boolean | undefined;
   /**
    * 按 Esc 关闭。
    * @default true
    */
-  closeOnEscape?: boolean;
+  closeOnEscape?: boolean | undefined;
   /**
    * 打开时锁定页面滚动。
    * @default true
    */
-  lockScroll?: boolean;
+  lockScroll?: boolean | undefined;
   /**
    * 焦点限制在面板内，关闭后恢复原焦点。
    * @default true
    */
-  trapFocus?: boolean;
+  trapFocus?: boolean | undefined;
   /**
    * 关闭前拦截；返回 false 阻止关闭。
    */
-  beforeClose?: () => boolean | Promise<boolean>;
+  beforeClose?: (() => boolean | Promise<boolean>) | undefined;
   /**
    * 内联渲染在文档流中，用于文档或嵌入式预览。
    * @default false
    */
-  inline?: boolean;
+  inline?: boolean | undefined;
   /** 面板可访问名称。 */
-  label?: string;
+  label?: string | undefined;
   /** 由标题元素 id 指定可访问名称。 */
-  labelledby?: string;
+  labelledby?: string | undefined;
   /**
    * 面板语义。
    * @default 'dialog'
    */
-  role?: 'dialog' | 'alertdialog' | 'status' | 'presentation';
+  role?: 'dialog' | 'alertdialog' | 'status' | 'presentation' | undefined;
   /**
    * 实时区域类型。
    * @default 'off'
    */
-  ariaLive?: 'off' | 'polite' | 'assertive';
+  ariaLive?: 'off' | 'polite' | 'assertive' | undefined;
   /** 面板附加类名。 */
-  panelClass?: string;
+  panelClass?: string | undefined;
 }
 
 /** 弹层事件。 */
