@@ -27,6 +27,15 @@ const panelStyle = computed(() =>
     ? undefined
     : { width: typeof props.width === 'number' ? `${props.width}px` : props.width },
 );
+const panelAttrs = computed<Record<string, string>>(() => {
+  const attrs: Record<string, string> = {};
+  if (props.role) attrs.role = props.role;
+  if (props.trapFocus && props.role === 'dialog') attrs['aria-modal'] = 'true';
+  if (props.labelledby) attrs['aria-labelledby'] = props.labelledby;
+  if (props.label) attrs['aria-label'] = props.label;
+  if (props.ariaLive) attrs['aria-live'] = props.ariaLive;
+  return attrs;
+});
 const targetVersion = ref(0);
 const to = computed(() => {
   void targetVersion.value;
@@ -169,11 +178,7 @@ defineExpose({ requestClose });
           class="u-popup__panel"
           :class="[`u-popup__panel--${size}`, panelClass]"
           :style="panelStyle"
-          :role="role"
-          :aria-modal="trapFocus && role === 'dialog' ? 'true' : undefined"
-          :aria-labelledby="labelledby"
-          :aria-label="label || undefined"
-          :aria-live="ariaLive"
+          v-bind="panelAttrs"
           tabindex="-1"
         >
           <slot />
