@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
-import { UPopup, type PopupPosition } from '@uilo/kit-popup';
 import { ref } from 'vue';
+
+import { UPopup, type PopupPosition } from '@uilo/kit-popup';
 
 const positions: { value: PopupPosition; label: string }[] = [
   { value: 'center', label: '居中' },
@@ -31,13 +32,7 @@ const show = (value: PopupPosition): void => {
       {{ item.label }}
     </UButton>
   </div>
-  <UPopup
-    :open="open"
-    :position="position"
-    size="sm"
-    label="位置示例"
-    @update:open="open = $event"
-  >
+  <UPopup :open="open" :position="position" size="sm" label="位置示例" @update:open="open = $event">
     <div class="popup-body">
       <strong>当前位置：{{ position }}</strong>
       <UButton size="sm" @click="open = false">关闭</UButton>

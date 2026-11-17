@@ -3,7 +3,14 @@ import { UPopup } from '@uilo/kit-popup';
 </script>
 
 <template>
-  <UPopup inline open size="sm" :trap-focus="false" :lock-scroll="false" panel-class="gallery-popup">
+  <UPopup
+    inline
+    open
+    size="sm"
+    :trap-focus="false"
+    :lock-scroll="false"
+    panel-class="gallery-popup"
+  >
     <div class="gallery-popup__body">
       <strong>弹层基元</strong>
       <span>遮罩 · 位置 · 过渡 · 焦点</span>
