@@ -111,4 +111,5 @@ const open = ref(false);
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
 - `PositionsDemo.vue`：PositionsDemo

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
-import { UPopup } from '@uilo/kit-popup';
 import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
 
 const open = ref(false);
 </script>
@@ -24,7 +25,7 @@ const open = ref(false);
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-3);
-  padding: var(--uilo-space-5);
+  padding: var(--uilo-space-4);
 }
 
 .popup-title {

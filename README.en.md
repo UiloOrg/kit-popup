@@ -24,8 +24,9 @@ import '@uilo/kit-popup/style.css';
 ```vue
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
-import { UPopup } from '@uilo/kit-popup';
 import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
 
 const open = ref(false);
 </script>
@@ -113,4 +114,5 @@ const open = ref(false);
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Width and accessibility
 - `PositionsDemo.en-US.vue`: Placements

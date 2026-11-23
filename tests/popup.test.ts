@@ -42,13 +42,38 @@ describe('UPopup', () => {
     const panel = document.querySelector('.u-popup__panel');
     expect(panel?.getAttribute('role')).toBe('dialog');
     expect(panel?.getAttribute('aria-label')).toBe('示例弹层');
-    expect(document.querySelector('.u-popup__mask')).not.toBeNull();
+    expect(document.querySelector('.u-mask')).not.toBeNull();
+  });
+
+  it('遮罩与面板为兄弟节点，遮罩不参与面板位移', async () => {
+    mountPopup();
+    await nextTick();
+    const mask = document.querySelector('.u-mask');
+    const panel = document.querySelector('.u-popup__panel');
+    expect(mask?.parentElement).not.toBe(panel?.parentElement);
+    expect(mask?.parentElement?.getAttribute('name')).toBe('u-mask');
+    expect(panel?.parentElement?.getAttribute('name')).toBe('u-popup-center');
+  });
+
+  it('多个弹层按实例递增层级，后开实例整体覆盖前一个', async () => {
+    const wrapper = mount(
+      { render: () => [h(UPopup, { open: true }), h(UPopup, { open: true })] },
+      { global: { stubs: { teleport: true } } },
+    );
+    await nextTick();
+    const roots = wrapper.findAll('.u-popup');
+    expect(Number(roots[0]?.element.style.zIndex)).toBeGreaterThanOrEqual(3000);
+    expect(Number(roots[1]?.element.style.zIndex)).toBeGreaterThan(
+      Number(roots[0]?.element.style.zIndex),
+    );
+    expect(roots[1]?.find('.u-mask').exists()).toBe(true);
+    wrapper.unmount();
   });
 
   it('点击遮罩请求关闭', async () => {
     const wrapper = mountPopup();
     await nextTick();
-    (document.querySelector('.u-popup__mask') as HTMLElement).click();
+    (document.querySelector('.u-mask') as HTMLElement).click();
     await flush();
     expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
     expect(wrapper.emitted('close')).toHaveLength(1);
@@ -65,7 +90,7 @@ describe('UPopup', () => {
   it('beforeClose 返回 false 时阻止关闭', async () => {
     const wrapper = mountPopup({ beforeClose: () => false });
     await nextTick();
-    (document.querySelector('.u-popup__mask') as HTMLElement).click();
+    (document.querySelector('.u-mask') as HTMLElement).click();
     await flush();
     expect(wrapper.emitted('update:open')).toBeUndefined();
   });
@@ -86,11 +111,12 @@ describe('UPopup', () => {
     );
   });
 
-  it('inline 模式不渲染遮罩且不锁定滚动', async () => {
-    mountPopup({ inline: true, open: false, mask: true, lockScroll: true });
+  it('inline 模式不渲染遮罩、不锁定滚动，也不参与页面层级', async () => {
+    const wrapper = mountPopup({ inline: true, open: false, mask: true, lockScroll: true });
     await nextTick();
-    expect(document.querySelector('.u-popup__mask')).toBeNull();
+    expect(document.querySelector('.u-mask')).toBeNull();
     expect(document.body.style.overflow).toBe('');
+    expect(wrapper.find('.u-popup').attributes('style') ?? '').not.toContain('z-index');
   });
 });
 

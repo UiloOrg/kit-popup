@@ -74,6 +74,11 @@ export interface Props {
   ariaLive?: 'off' | 'polite' | 'assertive' | undefined;
   /** 面板附加类名。 */
   panelClass?: string | undefined;
+  /** 面板附加内联样式。 */
+  panelStyle?: Record<string, string | number> | undefined;
+  /** 根层 z-index；默认使用 `--uilo-z-modal`。
+   * @en Root z-index; defaults to `--uilo-z-modal`. */
+  zIndex?: number | string | undefined;
 }
 
 /** 弹层事件。 */
@@ -92,4 +97,14 @@ export interface Emits {
 export interface Slots {
   /** 面板内容。 */
   default: () => unknown;
+}
+
+/** 弹层暴露。 */
+export interface Expose {
+  /** 弹层根元素。 */
+  root: HTMLElement | null;
+  /** 面板元素。 */
+  panel: HTMLElement | null;
+  /** 请求关闭。 */
+  requestClose: () => void;
 }

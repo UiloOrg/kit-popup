@@ -27,7 +27,7 @@ const open = ref(false);
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-3);
-  padding: var(--uilo-space-5);
+  padding: var(--uilo-space-4);
 }
 
 .popup-title {

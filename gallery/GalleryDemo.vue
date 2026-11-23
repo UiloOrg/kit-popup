@@ -3,33 +3,90 @@ import { UPopup } from '@uilo/kit-popup';
 </script>
 
 <template>
-  <UPopup
-    inline
-    open
-    size="sm"
-    :trap-focus="false"
-    :lock-scroll="false"
-    panel-class="gallery-popup"
-  >
-    <div class="gallery-popup__body">
-      <strong>弹层基元</strong>
-      <span>遮罩 · 位置 · 过渡 · 焦点</span>
+  <div class="gallery-demo">
+    <div class="wide">
+      <UPopup inline :open="true" position="center" size="sm">浮层内容</UPopup>
     </div>
-  </UPopup>
+  </div>
 </template>
 
 <style scoped>
-.gallery-popup__body {
+.gallery-demo {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uilo-space-2);
+  width: 180px;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-lg);
+  background: var(--uilo-color-bg-surface);
+  box-shadow: var(--uilo-shadow-sm);
+}
+
+.gallery-demo > * {
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--uilo-space-2);
+}
+
+.block {
+  position: relative;
+  width: 100%;
+  height: 64px;
+}
+
+.media {
+  width: 100%;
+}
+
+.bar {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border-radius: var(--uilo-radius-sm);
+  background: var(--uilo-color-brand-100);
+  color: var(--uilo-color-brand-700);
+  font-size: var(--uilo-font-size-12);
+}
+
+.wide {
+  width: 100%;
+}
+
+.caption {
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+}
+
+.block__lines {
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-1);
-  padding: var(--uilo-space-3);
-  font-size: var(--uilo-font-size-12);
-  color: var(--uilo-color-text-secondary);
+  padding: var(--uilo-space-2);
 }
 
-.gallery-popup__body strong {
-  color: var(--uilo-color-text-primary);
-  font-size: var(--uilo-font-size-13);
+.block__lines i {
+  height: var(--uilo-space-1);
+  border-radius: var(--uilo-radius-full);
+  background: var(--uilo-color-border-subtle);
+}
+
+.block__lines i:last-child {
+  width: 60%;
 }
 </style>
