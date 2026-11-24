@@ -1,22 +1,19 @@
 # UPopup Popup
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-popup/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Popup primitive for mask, placement, transition, scroll lock and focus.
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-popup
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-popup/style.css';
 ```
 
 ## Usage
@@ -51,7 +48,7 @@ const open = ref(false);
   display: flex;
   flex-direction: column;
   gap: var(--uilo-space-3);
-  padding: var(--uilo-space-5);
+  padding: var(--uilo-space-4);
 }
 
 .popup-title {
@@ -72,29 +69,38 @@ const open = ref(false);
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Sizes and content
+- `PositionsDemo.en-US.vue`: Placements
+- `StackDemo.en-US.vue`: Stacked dialogs
+
 ## API
 
 ### Props
 
-| Prop               | Type            | Default           | Description                |
-| ------------------ | --------------- | ----------------- | -------------------------- |
-| `open`             | `boolean`       | `—`               | Whether the popup is open. |
-| `appendTo?`        | `OverlayTarget  | undefined`        | `—`                        | Mount target; defaults to the global overlay container.  |
-| `position?`        | `PopupPosition  | undefined`        | `'center'`                 | Panel placement.                                         |
-| `size?`            | `PopupSize      | undefined`        | `'md'`                     | Panel size; auto fits the content.                       |
-| `width?`           | `string         | number            | undefined`                 | `—`                                                      | —                                                |
-| `mask?`            | `boolean        | undefined`        | `true`                     | Render the backdrop.                                     |
-| `closeOnBackdrop?` | `boolean        | undefined`        | `true`                     | Close when the backdrop is clicked.                      |
-| `closeOnEscape?`   | `boolean        | undefined`        | `true`                     | Close on Escape.                                         |
-| `lockScroll?`      | `boolean        | undefined`        | `true`                     | Lock page scroll while open.                             |
-| `trapFocus?`       | `boolean        | undefined`        | `true`                     | Trap focus inside the panel and restore it on close.     |
-| `beforeClose?`     | `(() => boolean | Promise<boolean>) | undefined`                 | `—`                                                      | Intercept closing; return false to keep it open. |
-| `inline?`          | `boolean        | undefined`        | `false`                    | Render inline in the document flow for docs or previews. |
-| `label?`           | `string         | undefined`        | `—`                        | Accessible name for the panel.                           |
-| `labelledby?`      | `string         | undefined`        | `—`                        | Accessible name via a title element id.                  |
-| `role?`            | `'dialog'       | 'alertdialog'     | 'status'                   | 'presentation'                                           | undefined`                                       | `'dialog'`        | Panel semantics. |
-| `ariaLive?`        | `'off'          | 'polite'          | 'assertive'                | undefined`                                               | `'off'`                                          | Live region type. |
-| `panelClass?`      | `string         | undefined`        | `—`                        | Extra class for the panel.                               |
+| Prop               | Type                                                                   | Default    | Description                                                                  |
+| ------------------ | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `open`             | `boolean`                                                              | `—`        | Whether the popup is open.                                                   |
+| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | Mount target; defaults to the global overlay container.                      |
+| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | Panel placement.                                                             |
+| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | Panel size; auto fits the content; falls back to the global config, then md. |
+| `width?`           | `string \| number \| undefined`                                        | `—`        | —                                                                            |
+| `mask?`            | `boolean \| undefined`                                                 | `true`     | Render the backdrop.                                                         |
+| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | Close when the backdrop is clicked.                                          |
+| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | Close on Escape.                                                             |
+| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | Lock page scroll while open.                                                 |
+| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | Trap focus inside the panel and restore it on close.                         |
+| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | Intercept closing; return false to keep it open.                             |
+| `inline?`          | `boolean \| undefined`                                                 | `false`    | Render inline in the document flow for docs or previews.                     |
+| `label?`           | `string \| undefined`                                                  | `—`        | Accessible name for the panel.                                               |
+| `labelledby?`      | `string \| undefined`                                                  | `—`        | Accessible name via a title element id.                                      |
+| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | Panel semantics.                                                             |
+| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | Live region type.                                                            |
+| `panelClass?`      | `string \| undefined`                                                  | `—`        | Extra class for the panel.                                                   |
+| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | Extra inline style for the panel.                                            |
+| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | Root z-index; defaults to `--uilo-z-modal`.                                  |
 
 ### Events
 
@@ -105,14 +111,34 @@ const open = ref(false);
 | `opened`      | `[]`              | Enter transition finished.                   |
 | `closed`      | `[]`              | Leave transition finished.                   |
 
+### Exposed API
+
+| Method         | Type                  | Description |
+| -------------- | --------------------- | ----------- |
+| `root`         | `HTMLElement \| null` | —           |
+| `panel`        | `HTMLElement \| null` | —           |
+| `requestClose` | `() => void`          | —           |
+
 ### Slots
 
-| Slot      | Description    |
-| --------- | -------------- |
-| `default` | Panel content. |
+| Slot      | Payload | Description    |
+| --------- | ------- | -------------- |
+| `default` | —       | Panel content. |
 
-## Examples
+### Type definitions
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Width and accessibility
-- `PositionsDemo.en-US.vue`: Placements
+#### `PopupPosition`
+
+弹层位置。
+
+```ts
+'center' | 'top' | 'bottom' | 'left' | 'right';
+```
+
+#### `PopupSize`
+
+弹层面板尺寸。
+
+```ts
+'sm' | 'md' | 'lg' | 'auto';
+```
