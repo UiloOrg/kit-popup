@@ -24,7 +24,7 @@
   "props.panelStyle": "Extra inline style for the panel.",
   "props.position": "Panel placement.",
   "props.role": "Panel semantics.",
-  "props.size": "Panel size; auto fits the content.",
+  "props.size": "Panel size; auto fits the content; falls back to the global config, then md.",
   "props.trapFocus": "Trap focus inside the panel and restore it on close.",
   "props.zIndex": "Root z-index; defaults to `--uilo-z-modal`.",
   "slots.default": "Panel content."

@@ -18,7 +18,7 @@ export interface Props {
    */
   position?: PopupPosition | undefined;
   /**
-   * 面板尺寸；`auto` 由内容决定。
+   * 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
    */
   size?: PopupSize | undefined;
