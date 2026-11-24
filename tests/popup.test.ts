@@ -1,3 +1,4 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
 import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -128,5 +129,13 @@ describe('UPopup 过渡事件', () => {
     await nextTick();
     await flush();
     expect(wrapper.emitted('closed')).toHaveLength(1);
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UPopup, { open: true, inline: true }) },
+    });
+    expect(wrapper.find('.u-popup__panel--lg').exists()).toBe(true);
   });
 });

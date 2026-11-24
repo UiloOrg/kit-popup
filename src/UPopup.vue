@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useComponentSize } from '@uilo/kit-config';
 import { resolveOverlayContainer, useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
@@ -8,7 +9,6 @@ import type { Emits, Props, Slots } from './popup.types';
 
 const props = withDefaults(defineProps<Props>(), {
   position: 'center',
-  size: 'md',
   mask: true,
   closeOnBackdrop: true,
   closeOnEscape: true,
@@ -19,6 +19,7 @@ const props = withDefaults(defineProps<Props>(), {
   ariaLive: 'off',
 });
 const emit = defineEmits<Emits>();
+const size = useComponentSize(props, ['sm', 'md', 'lg', 'auto']);
 defineSlots<Slots>();
 
 const FOCUSABLE =
