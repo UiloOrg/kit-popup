@@ -1,22 +1,22 @@
-# UPopup 弹层
+# UPopup Popup
 
-简体中文 | [English](https://github.com/UiloOrg/kit-popup/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-popup/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-独立淡入淡出遮罩、位置、过渡、滚动锁与焦点管理的弹层基元。
+Popup primitive for mask, placement, transition, scroll lock and focus.
 
-- 分类：浮层
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
+- Category：Overlay
+- Since：0.1.0
+- Repository：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-popup
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -29,13 +29,15 @@ const open = ref(false);
 </script>
 
 <template>
-  <UButton @click="open = true">打开弹层</UButton>
-  <UPopup :open="open" label="示例弹层" @update:open="open = $event">
+  <UButton @click="open = true">Open popup</UButton>
+  <UPopup :open="open" label="Example popup" @update:open="open = $event">
     <div class="popup-body">
-      <h3 class="popup-title">弹层标题</h3>
-      <p class="popup-text">遮罩、Esc、焦点与滚动锁由弹层基元统一处理。</p>
+      <h3 class="popup-title">Popup title</h3>
+      <p class="popup-text">
+        Backdrop, Escape, focus and scroll lock are handled by the primitive.
+      </p>
       <div class="popup-actions">
-        <UButton size="sm" @click="open = false">关闭</UButton>
+        <UButton size="sm" @click="open = false">Close</UButton>
       </div>
     </div>
   </UPopup>
@@ -67,63 +69,63 @@ const open = ref(false);
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：尺寸与内容
-- `PositionsDemo.vue`：弹出位置
-- `StackDemo.vue`：多层弹窗
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Sizes and content
+- `PositionsDemo.en-US.vue`: Placements
+- `StackDemo.en-US.vue`: Stacked dialogs
 
 ## API
 
-### 属性
+### Props
 
-| 属性               | 类型                                                                   | 默认值     | 说明                                                               |
-| ------------------ | ---------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------ |
-| `open`             | `boolean`                                                              | `—`        | 是否打开。                                                         |
-| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | 挂载位置；默认使用全局 overlay 容器。                              |
-| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | 面板位置。                                                         |
-| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。 |
-| `width?`           | `string \| number \| undefined`                                        | `—`        | 面板宽度，覆盖尺寸预设；数字按像素处理。                           |
-| `mask?`            | `boolean \| undefined`                                                 | `true`     | 是否渲染遮罩。                                                     |
-| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | 点击遮罩关闭。                                                     |
-| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | 按 Esc 关闭。                                                      |
-| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | 打开时锁定页面滚动。                                               |
-| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | 焦点限制在面板内，关闭后恢复原焦点。                               |
-| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | 关闭前拦截；返回 false 阻止关闭。                                  |
-| `inline?`          | `boolean \| undefined`                                                 | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。                         |
-| `label?`           | `string \| undefined`                                                  | `—`        | 面板可访问名称。                                                   |
-| `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                     |
-| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                         |
-| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                     |
-| `panelClass?`      | `string \| undefined`                                                  | `—`        | 面板附加类名。                                                     |
-| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | 面板附加内联样式。                                                 |
-| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | 根层 z-index；默认使用 `--uilo-z-modal`。                          |
+| Prop               | Type                                                                   | Default    | Description                                                                  |
+| ------------------ | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `open`             | `boolean`                                                              | `—`        | Whether the popup is open.                                                   |
+| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | Mount target; defaults to the global overlay container.                      |
+| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | Panel placement.                                                             |
+| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | Panel size; auto fits the content; falls back to the global config, then md. |
+| `width?`           | `string \| number \| undefined`                                        | `—`        | —                                                                            |
+| `mask?`            | `boolean \| undefined`                                                 | `true`     | Render the backdrop.                                                         |
+| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | Close when the backdrop is clicked.                                          |
+| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | Close on Escape.                                                             |
+| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | Lock page scroll while open.                                                 |
+| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | Trap focus inside the panel and restore it on close.                         |
+| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | Intercept closing; return false to keep it open.                             |
+| `inline?`          | `boolean \| undefined`                                                 | `false`    | Render inline in the document flow for docs or previews.                     |
+| `label?`           | `string \| undefined`                                                  | `—`        | Accessible name for the panel.                                               |
+| `labelledby?`      | `string \| undefined`                                                  | `—`        | Accessible name via a title element id.                                      |
+| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | Panel semantics.                                                             |
+| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | Live region type.                                                            |
+| `panelClass?`      | `string \| undefined`                                                  | `—`        | Extra class for the panel.                                                   |
+| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | Extra inline style for the panel.                                            |
+| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | Root z-index; defaults to `--uilo-z-modal`.                                  |
 
-### 事件
+### Events
 
-| 事件          | 参数              | 说明                     |
-| ------------- | ----------------- | ------------------------ |
-| `update:open` | `[open: boolean]` | 请求切换打开状态。       |
-| `close`       | `[]`              | 请求关闭（动画开始前）。 |
-| `opened`      | `[]`              | 入场动画结束。           |
-| `closed`      | `[]`              | 离场动画结束。           |
+| Event         | Payload           | Description                                  |
+| ------------- | ----------------- | -------------------------------------------- |
+| `update:open` | `[open: boolean]` | Requested open state change.                 |
+| `close`       | `[]`              | Close requested before the leave transition. |
+| `opened`      | `[]`              | Enter transition finished.                   |
+| `closed`      | `[]`              | Leave transition finished.                   |
 
-### 实例方法
+### Exposed API
 
-| 方法           | 类型                  | 说明         |
-| -------------- | --------------------- | ------------ |
-| `root`         | `HTMLElement \| null` | 弹层根元素。 |
-| `panel`        | `HTMLElement \| null` | 面板元素。   |
-| `requestClose` | `() => void`          | 请求关闭。   |
+| Method         | Type                  | Description |
+| -------------- | --------------------- | ----------- |
+| `root`         | `HTMLElement \| null` | —           |
+| `panel`        | `HTMLElement \| null` | —           |
+| `requestClose` | `() => void`          | —           |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明       |
-| --------- | ---- | ---------- |
-| `default` | —    | 面板内容。 |
+| Slot      | Payload | Description    |
+| --------- | ------- | -------------- |
+| `default` | —       | Panel content. |
 
-### 类型定义
+### Type definitions
 
 #### `PopupPosition`
 

@@ -1,0 +1,142 @@
+# UPopup 弹层
+
+[English](https://github.com/UiloOrg/kit-popup/blob/main/README.md) | 简体中文
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+独立淡入淡出遮罩、位置、过渡、滚动锁与焦点管理的弹层基元。
+
+- 分类：浮层
+- 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-popup
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
+
+const open = ref(false);
+</script>
+
+<template>
+  <UButton @click="open = true">打开弹层</UButton>
+  <UPopup :open="open" label="示例弹层" @update:open="open = $event">
+    <div class="popup-body">
+      <h3 class="popup-title">弹层标题</h3>
+      <p class="popup-text">遮罩、Esc、焦点与滚动锁由弹层基元统一处理。</p>
+      <div class="popup-actions">
+        <UButton size="sm" @click="open = false">关闭</UButton>
+      </div>
+    </div>
+  </UPopup>
+</template>
+
+<style scoped>
+.popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-3);
+  padding: var(--uilo-space-4);
+}
+
+.popup-title {
+  margin: 0;
+  font-size: var(--uilo-font-size-16);
+}
+
+.popup-text {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+</style>
+```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：尺寸与内容
+- `PositionsDemo.vue`：弹出位置
+- `StackDemo.vue`：多层弹窗
+
+## API
+
+### 属性
+
+| 属性               | 类型                                                                   | 默认值     | 说明                                                               |
+| ------------------ | ---------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------ |
+| `open`             | `boolean`                                                              | `—`        | 是否打开。                                                         |
+| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | 挂载位置；默认使用全局 overlay 容器。                              |
+| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | 面板位置。                                                         |
+| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。 |
+| `width?`           | `string \| number \| undefined`                                        | `—`        | 面板宽度，覆盖尺寸预设；数字按像素处理。                           |
+| `mask?`            | `boolean \| undefined`                                                 | `true`     | 是否渲染遮罩。                                                     |
+| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | 点击遮罩关闭。                                                     |
+| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | 按 Esc 关闭。                                                      |
+| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | 打开时锁定页面滚动。                                               |
+| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | 焦点限制在面板内，关闭后恢复原焦点。                               |
+| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | 关闭前拦截；返回 false 阻止关闭。                                  |
+| `inline?`          | `boolean \| undefined`                                                 | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。                         |
+| `label?`           | `string \| undefined`                                                  | `—`        | 面板可访问名称。                                                   |
+| `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                     |
+| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                         |
+| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                     |
+| `panelClass?`      | `string \| undefined`                                                  | `—`        | 面板附加类名。                                                     |
+| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | 面板附加内联样式。                                                 |
+| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | 根层 z-index；默认使用 `--uilo-z-modal`。                          |
+
+### 事件
+
+| 事件          | 参数              | 说明                     |
+| ------------- | ----------------- | ------------------------ |
+| `update:open` | `[open: boolean]` | 请求切换打开状态。       |
+| `close`       | `[]`              | 请求关闭（动画开始前）。 |
+| `opened`      | `[]`              | 入场动画结束。           |
+| `closed`      | `[]`              | 离场动画结束。           |
+
+### 实例方法
+
+| 方法           | 类型                  | 说明         |
+| -------------- | --------------------- | ------------ |
+| `root`         | `HTMLElement \| null` | 弹层根元素。 |
+| `panel`        | `HTMLElement \| null` | 面板元素。   |
+| `requestClose` | `() => void`          | 请求关闭。   |
+
+### 插槽
+
+| 插槽      | 参数 | 说明       |
+| --------- | ---- | ---------- |
+| `default` | —    | 面板内容。 |
+
+### 类型定义
+
+#### `PopupPosition`
+
+弹层位置。
+
+```ts
+'center' | 'top' | 'bottom' | 'left' | 'right';
+```
+
+#### `PopupSize`
+
+弹层面板尺寸。
+
+```ts
+'sm' | 'md' | 'lg' | 'auto';
+```
