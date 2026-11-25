@@ -4,5 +4,5 @@ export type {
   Expose as PopupExpose,
   Props as PopupProps,
   Slots as PopupSlots,
-} from './popup.types';
-export type { PopupPosition, PopupSize } from './popup.types';
+} from './UPopup.vue';
+export type { PopupPosition, PopupSize } from './UPopup.vue';

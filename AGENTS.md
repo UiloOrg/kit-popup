@@ -22,7 +22,7 @@
 
 ## 强制
 
-- 中文是唯一源：TSDoc 与 `src/meta.ts` 写中文；英文只写 `src/i18n/en-US.json`。
+- 中文是唯一源：TSDoc 写中文；中文文案写 `src/i18n/zh-CN.json`，英文写 `src/i18n/en-US.json`；必要元数据（`name`/`since`/`examplesOrder`）在 `package.json` 的 `uilo`。
 - `UPopup` 只负责遮罩、位置、过渡、滚动锁、Esc、焦点与关闭拦截；不承载业务内容。
 - 关闭必须先发 `close`，等离场动画结束再发 `closed`；函数式层按 `closed` 卸载。
 - 只消费 `--uilo-*` token；测试放 `tests/`；不得修改生成文件。
