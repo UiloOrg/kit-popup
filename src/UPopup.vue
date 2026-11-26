@@ -391,15 +391,15 @@ defineExpose({ root: popupRoot, panel, requestClose });
 }
 
 .u-popup__panel--sm {
-  width: min(360px, 100%);
+  width: min(var(--uilo-popup-width-sm, 360px), 100%);
 }
 
 .u-popup__panel--md {
-  width: min(480px, 100%);
+  width: min(var(--uilo-popup-width-md, 480px), 100%);
 }
 
 .u-popup__panel--lg {
-  width: min(640px, 100%);
+  width: min(var(--uilo-popup-width-lg, 640px), 100%);
 }
 
 .u-popup__panel--auto {
@@ -457,13 +457,13 @@ defineExpose({ root: popupRoot, panel, requestClose });
 .u-popup-top-enter-from,
 .u-popup-top-leave-to {
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(calc(var(--uilo-space-3) * -1));
 }
 
 .u-popup-bottom-enter-from,
 .u-popup-bottom-leave-to {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(var(--uilo-space-3));
 }
 
 .u-popup-left-enter-from,
