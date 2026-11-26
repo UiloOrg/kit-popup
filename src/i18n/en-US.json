@@ -27,5 +27,7 @@
   "props.size": "Panel size; auto fits the content; falls back to the global config, then md.",
   "props.trapFocus": "Trap focus inside the panel and restore it on close.",
   "props.zIndex": "Root z-index; defaults to `--uilo-z-modal`.",
-  "slots.default": "Panel content."
+  "slots.default": "Panel content.",
+  "props.height": "Panel height for top and bottom placements; numbers are pixels.",
+  "props.flush": "Attach to the viewport edge: drop root padding and panel radius."
 }

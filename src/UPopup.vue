@@ -25,6 +25,8 @@ export interface Props {
   size?: PopupSize | undefined;
   /** 面板宽度，覆盖尺寸预设；数字按像素处理。 */
   width?: string | number | undefined;
+  /** 面板高度，用于上下方向的面板；数字按像素处理。 */
+  height?: string | number | undefined;
   /**
    * 是否渲染遮罩。
    * @default true
@@ -73,6 +75,11 @@ export interface Props {
    * @default 'off'
    */
   ariaLive?: 'off' | 'polite' | 'assertive' | undefined;
+  /**
+   * 贴边显示：移除根层内边距与面板圆角，用于抽屉等贴边浮层。
+   * @default false
+   */
+  flush?: boolean | undefined;
   /** 面板附加类名。 */
   panelClass?: string | undefined;
   /** 面板附加内联样式。 */
@@ -125,6 +132,7 @@ const props = withDefaults(defineProps<Props>(), {
   closeOnEscape: true,
   lockScroll: true,
   trapFocus: true,
+  flush: false,
   inline: false,
   role: 'dialog',
   ariaLive: 'off',
@@ -140,6 +148,9 @@ const resolvedPanelStyle = computed(() => {
   const style: Record<string, string | number> = { ...(props.panelStyle ?? {}) };
   if (props.width !== undefined) {
     style.width = typeof props.width === 'number' ? `${props.width}px` : props.width;
+  }
+  if (props.height !== undefined) {
+    style.height = typeof props.height === 'number' ? `${props.height}px` : props.height;
   }
   return Object.keys(style).length > 0 ? style : undefined;
 });
@@ -290,7 +301,7 @@ defineExpose({ root: popupRoot, panel, requestClose });
       v-if="open || inline || active"
       ref="popupRoot"
       class="u-popup"
-      :class="[`u-popup--${position}`, { 'is-inline': inline }]"
+      :class="[`u-popup--${position}`, { 'is-inline': inline, 'is-flush': flush }]"
       :style="inline || resolvedZIndex === undefined ? undefined : { zIndex: resolvedZIndex }"
     >
       <UPopupMask v-if="mask && !inline" :open="open" @click="onBackdrop" />
@@ -398,6 +409,14 @@ defineExpose({ root: popupRoot, panel, requestClose });
 .u-popup--top .u-popup__panel--auto,
 .u-popup--bottom .u-popup__panel--auto {
   width: auto;
+}
+
+.u-popup.is-flush {
+  padding: 0;
+}
+
+.u-popup.is-flush .u-popup__panel {
+  border-radius: 0;
 }
 
 .u-popup.is-inline {

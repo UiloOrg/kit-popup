@@ -87,6 +87,7 @@ const open = ref(false);
 | `position?`        | `PopupPosition \| undefined`                                           | `'center'` | Panel placement.                                                             |
 | `size?`            | `PopupSize \| undefined`                                               | `'md'`     | Panel size; auto fits the content; falls back to the global config, then md. |
 | `width?`           | `string \| number \| undefined`                                        | `—`        | —                                                                            |
+| `height?`          | `string \| number \| undefined`                                        | `—`        | Panel height for top and bottom placements; numbers are pixels.              |
 | `mask?`            | `boolean \| undefined`                                                 | `true`     | Render the backdrop.                                                         |
 | `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | Close when the backdrop is clicked.                                          |
 | `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | Close on Escape.                                                             |
@@ -98,6 +99,7 @@ const open = ref(false);
 | `labelledby?`      | `string \| undefined`                                                  | `—`        | Accessible name via a title element id.                                      |
 | `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | Panel semantics.                                                             |
 | `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | Live region type.                                                            |
+| `flush?`           | `boolean \| undefined`                                                 | `false`    | Attach to the viewport edge: drop root padding and panel radius.             |
 | `panelClass?`      | `string \| undefined`                                                  | `—`        | Extra class for the panel.                                                   |
 | `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | Extra inline style for the panel.                                            |
 | `zIndex?`          | `number \| string \| undefined`                                        | `—`        | Root z-index; defaults to `--uilo-z-modal`.                                  |

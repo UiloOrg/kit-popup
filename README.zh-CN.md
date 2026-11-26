@@ -85,6 +85,7 @@ const open = ref(false);
 | `position?`        | `PopupPosition \| undefined`                                           | `'center'` | 面板位置。                                                         |
 | `size?`            | `PopupSize \| undefined`                                               | `'md'`     | 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。 |
 | `width?`           | `string \| number \| undefined`                                        | `—`        | 面板宽度，覆盖尺寸预设；数字按像素处理。                           |
+| `height?`          | `string \| number \| undefined`                                        | `—`        | 面板高度，用于上下方向的面板；数字按像素处理。                     |
 | `mask?`            | `boolean \| undefined`                                                 | `true`     | 是否渲染遮罩。                                                     |
 | `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | 点击遮罩关闭。                                                     |
 | `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | 按 Esc 关闭。                                                      |
@@ -96,6 +97,7 @@ const open = ref(false);
 | `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                     |
 | `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                         |
 | `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                     |
+| `flush?`           | `boolean \| undefined`                                                 | `false`    | 贴边显示：移除根层内边距与面板圆角，用于抽屉等贴边浮层。           |
 | `panelClass?`      | `string \| undefined`                                                  | `—`        | 面板附加类名。                                                     |
 | `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | 面板附加内联样式。                                                 |
 | `zIndex?`          | `number \| string \| undefined`                                        | `—`        | 根层 z-index；默认使用 `--uilo-z-modal`。                          |
