@@ -9,6 +9,7 @@ Popup primitive for mask, placement, transition, scroll lock and focus.
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
+- Documentation：[uilo.dev/components/popup](https://uilo.dev/components/popup)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-popup
 ```
 
 ## Usage
+
+```ts
+import { UPopup } from '@uilo/kit-popup';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -69,12 +78,225 @@ const open = ref(false);
 </style>
 ```
 
-## Examples
+### Sizes and content
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Sizes and content
-- `PositionsDemo.en-US.vue`: Placements
-- `StackDemo.en-US.vue`: Stacked dialogs
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
+
+const open = ref(false);
+const beforeClose = (): boolean => true;
+</script>
+
+<template>
+  <div class="popup-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Basic popup</h3>
+      <UButton variant="primary" @click="open = true">Open popup</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Small size</h3>
+      <UPopup
+        v-model:open="open"
+        append-to="body"
+        position="center"
+        z-index="var(--uilo-z-modal)"
+        :panel-style="{ borderRadius: 'var(--uilo-radius-lg)' }"
+        width="360px"
+        role="dialog"
+        aria-live="polite"
+        labelledby="popup-features-title"
+        :close-on-backdrop="false"
+        :lock-scroll="true"
+        :mask="true"
+        panel-class="popup-panel"
+        :trap-focus="true"
+        :close-on-escape="true"
+        :before-close="beforeClose"
+      >
+        <h2 id="popup-features-title">Popup title</h2>
+        <p>Custom width, role and accessibility attributes.</p>
+        <UButton size="sm" @click="open = false">Close</UButton>
+      </UPopup>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### Placements
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup, type PopupPosition } from '@uilo/kit-popup';
+
+const positions: { value: PopupPosition; label: string }[] = [
+  { value: 'center', label: 'Center' },
+  { value: 'top', label: 'Top' },
+  { value: 'bottom', label: 'Bottom' },
+  { value: 'left', label: 'Left' },
+  { value: 'right', label: 'Right' },
+];
+const position = ref<PopupPosition>('center');
+const open = ref(false);
+
+const show = (value: PopupPosition): void => {
+  position.value = value;
+  open.value = true;
+};
+</script>
+
+<template>
+  <section class="demo-item">
+    <h3 class="demo-item__title">Positions</h3>
+    <p class="demo-item__desc">Pick a position to open the popup and verify each placement.</p>
+    <div class="example-row">
+      <UButton
+        v-for="item in positions"
+        :key="item.value"
+        size="sm"
+        variant="secondary"
+        @click="show(item.value)"
+      >
+        {{ item.label }}
+      </UButton>
+    </div>
+    <UPopup
+      :open="open"
+      :position="position"
+      size="sm"
+      label="Position example"
+      @update:open="open = $event"
+    >
+      <div class="popup-body">
+        <strong>Current: {{ position }}</strong>
+        <UButton size="sm" @click="open = false">Close</UButton>
+      </div>
+    </UPopup>
+  </section>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+
+.popup-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uilo-space-4);
+  padding: var(--uilo-space-4);
+  font-size: var(--uilo-font-size-13);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-item__desc {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### Stacked dialogs
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
+
+const first = ref(false);
+const second = ref(false);
+</script>
+
+<template>
+  <UButton @click="first = true">Open first layer</UButton>
+  <UPopup v-model:open="first" position="center" size="sm" label="First dialog">
+    <div class="stack-body">
+      <h3 class="stack-title">First dialog</h3>
+      <p class="stack-text">Opening the second layer should cover this panel with its mask.</p>
+      <div class="stack-actions">
+        <UButton size="sm" variant="primary" @click="second = true">Open second layer</UButton>
+        <UButton size="sm" @click="first = false">Close</UButton>
+      </div>
+    </div>
+  </UPopup>
+  <UPopup v-model:open="second" position="center" size="sm" label="Second dialog">
+    <div class="stack-body">
+      <h3 class="stack-title">Second dialog</h3>
+      <p class="stack-text">Its mask covers the first layer; closing returns to it.</p>
+      <div class="stack-actions">
+        <UButton size="sm" variant="primary" @click="second = false">Close second layer</UButton>
+      </div>
+    </div>
+  </UPopup>
+</template>
+
+<style scoped>
+.stack-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-3);
+  padding: var(--uilo-space-4);
+}
+
+.stack-title {
+  margin: 0;
+  font-size: var(--uilo-font-size-16);
+}
+
+.stack-text {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
 
 ## API
 
@@ -131,7 +353,7 @@ const open = ref(false);
 
 #### `PopupPosition`
 
-弹层位置。
+Popup placement.
 
 ```ts
 'center' | 'top' | 'bottom' | 'left' | 'right';
@@ -139,7 +361,7 @@ const open = ref(false);
 
 #### `PopupSize`
 
-弹层面板尺寸。
+Popup panel size.
 
 ```ts
 'sm' | 'md' | 'lg' | 'auto';

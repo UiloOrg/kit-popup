@@ -20,9 +20,42 @@
 - 本包不依赖父仓：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint` 均可单独执行。
 - 依赖 `@uilo/kit-overlay`；示例使用 `@uilo/kit-button`（devDependency）。
 
-## 强制
+## 专属红线
 
-- 中文是唯一源：TSDoc 写中文；中文文案写 `src/i18n/zh-CN.json`，英文写 `src/i18n/en-US.json`；必要元数据（`name`/`since`/`examplesOrder`）在 `package.json` 的 `uilo`。
 - `UPopup` 只负责遮罩、位置、过渡、滚动锁、Esc、焦点与关闭拦截；不承载业务内容。
 - 关闭必须先发 `close`，等离场动画结束再发 `closed`；函数式层按 `closed` 卸载。
-- 只消费 `--uilo-*` token；测试放 `tests/`；不得修改生成文件。
+
+## 规则加载（必读）
+
+- `docs/agents/core/规则体系.md`（必读：规则分层、读取顺序、归属判定）。
+
+<!-- RULES-INDEX:BEGIN -->
+
+## 规则索引（必读，常驻）
+
+- 新会话：先 `uilo-rules validate`，再 `uilo-rules index --check`；索引不一致时 `uilo-rules index --write`，再按本区块读取。
+- 路径：`docs/agents/<id>.md`（id 即相对路径）；结束前 `uilo-rules ensure`。
+- 独立克隆：`git clone --recurse-submodules`；规则以本仓 `docs/agents/` 为准。
+
+### 始终必读
+
+- core/代码规范 — 在写代码、配置 lint 或提交前检查时使用。
+- core/架构与仓库 — 在改包结构、子仓边界或规则挂载方式时使用。
+- core/规则体系 — 在新会话开始、规则冲突或修改规则时使用。
+
+### 按改动面必读（命中后再读）
+
+- core/函数拆分规范 — 在拆分函数/组件或评审实现结构时使用。
+- core/版本与兼容 — 在改 API 版本、弃用或兼容策略时使用。
+- frontend/前端样式规范 — 在写前端样式、组件或 UI 状态时使用。
+- frontend/国际化 — 在改文案、i18n key 或语言包时使用。
+- frontend/层级与z-index — 在新增浮层、弹窗或调整层级时使用。
+- frontend/组件文档与示例 — 在改组件文档、示例或多语言时使用。
+- frontend/组件规范 — 在新增或修改组件 API 与行为时使用。
+- frontend/页面拆分规范 — 在新增页面或拆分页面组件时使用。
+- frontend/骨架屏构建 — 在做骨架屏或改生成 CLI 时使用。
+- testing/发布前必测 — 在发布前或改发布门禁场景时使用。
+- testing/测试框架 — 在新增测试、选框架或配置测试环境时使用。
+- testing/测试环境与纪律 — 在运行测试、E2E 或处理测试现场时使用。
+
+<!-- RULES-INDEX:END -->

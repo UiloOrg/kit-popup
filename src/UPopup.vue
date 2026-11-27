@@ -1,10 +1,16 @@
 <script lang="ts">
 import type { OverlayTarget } from '@uilo/kit-overlay';
 
-/** 弹层位置。 */
+/**
+ * 弹层位置。
+ * @en Popup placement.
+ */
 export type PopupPosition = 'center' | 'top' | 'bottom' | 'left' | 'right';
 
-/** 弹层面板尺寸。 */
+/**
+ * 弹层面板尺寸。
+ * @en Popup panel size.
+ */
 export type PopupSize = 'sm' | 'md' | 'lg' | 'auto';
 
 /** 弹层基元属性。 */
@@ -89,7 +95,10 @@ export interface Props {
   zIndex?: number | string | undefined;
 }
 
-/** 弹层事件。 */
+/**
+ * 弹层事件。
+ * @en Popup events.
+ */
 export interface Emits {
   /** 请求切换打开状态。 */
   'update:open': [open: boolean];

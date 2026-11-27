@@ -9,6 +9,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
+- 文档：[uilo.dev/zh-CN/components/popup](https://uilo.dev/zh-CN/components/popup)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-popup
 ```
 
 ## 使用
+
+```ts
+import { UPopup } from '@uilo/kit-popup';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -67,12 +76,225 @@ const open = ref(false);
 </style>
 ```
 
-## 示例
+### 尺寸与内容
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：尺寸与内容
-- `PositionsDemo.vue`：弹出位置
-- `StackDemo.vue`：多层弹窗
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
+
+const open = ref(false);
+const beforeClose = (): boolean => true;
+</script>
+
+<template>
+  <div class="popup-features">
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础弹层</h3>
+      <UButton variant="primary" @click="open = true">打开浮层</UButton>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">小尺寸</h3>
+      <UPopup
+        v-model:open="open"
+        append-to="body"
+        position="center"
+        z-index="var(--uilo-z-modal)"
+        :panel-style="{ borderRadius: 'var(--uilo-radius-lg)' }"
+        width="360px"
+        role="dialog"
+        aria-live="polite"
+        labelledby="popup-features-title"
+        :close-on-backdrop="false"
+        :lock-scroll="true"
+        :mask="true"
+        panel-class="popup-panel"
+        :trap-focus="true"
+        :close-on-escape="true"
+        :before-close="beforeClose"
+      >
+        <h2 id="popup-features-title">浮层标题</h2>
+        <p>自定义宽度、角色与无障碍属性。</p>
+        <UButton size="sm" @click="open = false">关闭</UButton>
+      </UPopup>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 弹出位置
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup, type PopupPosition } from '@uilo/kit-popup';
+
+const positions: { value: PopupPosition; label: string }[] = [
+  { value: 'center', label: '居中' },
+  { value: 'top', label: '顶部' },
+  { value: 'bottom', label: '底部' },
+  { value: 'left', label: '左侧' },
+  { value: 'right', label: '右侧' },
+];
+const position = ref<PopupPosition>('center');
+const open = ref(false);
+
+const show = (value: PopupPosition): void => {
+  position.value = value;
+  open.value = true;
+};
+</script>
+
+<template>
+  <section class="demo-item">
+    <h3 class="demo-item__title">弹出位置</h3>
+    <p class="demo-item__desc">选择位置后打开弹窗，验证居中与四向定位。</p>
+    <div class="example-row">
+      <UButton
+        v-for="item in positions"
+        :key="item.value"
+        size="sm"
+        variant="secondary"
+        @click="show(item.value)"
+      >
+        {{ item.label }}
+      </UButton>
+    </div>
+    <UPopup
+      :open="open"
+      :position="position"
+      size="sm"
+      label="位置示例"
+      @update:open="open = $event"
+    >
+      <div class="popup-body">
+        <strong>当前位置：{{ position }}</strong>
+        <UButton size="sm" @click="open = false">关闭</UButton>
+      </div>
+    </UPopup>
+  </section>
+</template>
+
+<style scoped>
+.example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+
+.popup-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uilo-space-4);
+  padding: var(--uilo-space-4);
+  font-size: var(--uilo-font-size-13);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-item__desc {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
+### 多层弹窗
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UPopup } from '@uilo/kit-popup';
+
+const first = ref(false);
+const second = ref(false);
+</script>
+
+<template>
+  <UButton @click="first = true">打开第一层</UButton>
+  <UPopup v-model:open="first" position="center" size="sm" label="第一层弹窗">
+    <div class="stack-body">
+      <h3 class="stack-title">第一层弹窗</h3>
+      <p class="stack-text">打开第二层后，它的遮罩应覆盖当前面板。</p>
+      <div class="stack-actions">
+        <UButton size="sm" variant="primary" @click="second = true">打开第二层</UButton>
+        <UButton size="sm" @click="first = false">关闭</UButton>
+      </div>
+    </div>
+  </UPopup>
+  <UPopup v-model:open="second" position="center" size="sm" label="第二层弹窗">
+    <div class="stack-body">
+      <h3 class="stack-title">第二层弹窗</h3>
+      <p class="stack-text">当前遮罩只覆盖第一层，关闭后回到第一层。</p>
+      <div class="stack-actions">
+        <UButton size="sm" variant="primary" @click="second = false">关闭第二层</UButton>
+      </div>
+    </div>
+  </UPopup>
+</template>
+
+<style scoped>
+.stack-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uilo-space-3);
+  padding: var(--uilo-space-4);
+}
+
+.stack-title {
+  margin: 0;
+  font-size: var(--uilo-font-size-16);
+}
+
+.stack-text {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uilo-space-2);
+}
+</style>
+```
 
 ## API
 
