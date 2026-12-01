@@ -319,6 +319,8 @@ const second = ref(false);
 | `inline?`          | `boolean \| undefined`                                                 | `false`    | Render inline in the document flow for docs or previews.                     |
 | `label?`           | `string \| undefined`                                                  | `—`        | Accessible name for the panel.                                               |
 | `labelledby?`      | `string \| undefined`                                                  | `—`        | Accessible name via a title element id.                                      |
+| `describedby?`     | `string \| undefined`                                                  | `—`        | Accessible description via an element id.                                    |
+| `ariaAtomic?`      | `boolean \| undefined`                                                 | `false`    | Whether to announce the live region atomically.                              |
 | `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | Panel semantics.                                                             |
 | `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | Live region type.                                                            |
 | `flush?`           | `boolean \| undefined`                                                 | `false`    | Attach to the viewport edge: drop root padding and panel radius.             |

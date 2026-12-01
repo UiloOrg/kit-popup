@@ -71,6 +71,14 @@ export interface Props {
   label?: string | undefined;
   /** 由标题元素 id 指定可访问名称。 */
   labelledby?: string | undefined;
+  /** 由说明元素 id 指定可访问描述。 */
+  describedby?: string | undefined;
+  /**
+   * 是否原子播报实时区域内容。
+   * @default false
+   * @en Whether to announce the live region atomically.
+   */
+  ariaAtomic?: boolean | undefined;
   /**
    * 面板语义。
    * @default 'dialog'
@@ -168,8 +176,10 @@ const panelAttrs = computed<Record<string, string>>(() => {
   if (props.role) attrs.role = props.role;
   if (props.trapFocus && props.role === 'dialog') attrs['aria-modal'] = 'true';
   if (props.labelledby) attrs['aria-labelledby'] = props.labelledby;
+  if (props.describedby) attrs['aria-describedby'] = props.describedby;
   if (props.label) attrs['aria-label'] = props.label;
   if (props.ariaLive) attrs['aria-live'] = props.ariaLive;
+  if (props.ariaAtomic) attrs['aria-atomic'] = 'true';
   return attrs;
 });
 const targetVersion = ref(0);

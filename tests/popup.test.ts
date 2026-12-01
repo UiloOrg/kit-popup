@@ -46,6 +46,15 @@ describe('UPopup', () => {
     expect(document.querySelector('.u-mask')).not.toBeNull();
   });
 
+  it('透传 aria-describedby 与 aria-atomic', async () => {
+    mountPopup({ describedby: 'popup-desc', ariaAtomic: true, ariaLive: 'polite' });
+    await nextTick();
+    const panel = document.querySelector('.u-popup__panel');
+    expect(panel?.getAttribute('aria-describedby')).toBe('popup-desc');
+    expect(panel?.getAttribute('aria-atomic')).toBe('true');
+    expect(panel?.getAttribute('aria-live')).toBe('polite');
+  });
+
   it('遮罩与面板为兄弟节点，遮罩不参与面板位移', async () => {
     mountPopup();
     await nextTick();

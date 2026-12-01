@@ -317,6 +317,8 @@ const second = ref(false);
 | `inline?`          | `boolean \| undefined`                                                 | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。                         |
 | `label?`           | `string \| undefined`                                                  | `—`        | 面板可访问名称。                                                   |
 | `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                     |
+| `describedby?`     | `string \| undefined`                                                  | `—`        | 由说明元素 id 指定可访问描述。                                     |
+| `ariaAtomic?`      | `boolean \| undefined`                                                 | `false`    | 是否原子播报实时区域内容。                                         |
 | `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                         |
 | `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                     |
 | `flush?`           | `boolean \| undefined`                                                 | `false`    | 贴边显示：移除根层内边距与面板圆角，用于抽屉等贴边浮层。           |
