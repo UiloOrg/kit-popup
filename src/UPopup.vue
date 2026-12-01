@@ -129,7 +129,7 @@ export interface Expose {
 
 <script setup lang="ts">
 import { useComponentSize } from '@uilo/kit-config';
-import { resolveOverlayContainer, useScrollLock, useZIndex } from '@uilo/kit-overlay';
+import { useOverlayContainer, useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import UPopupMask from './UPopupMask.vue';
@@ -173,10 +173,7 @@ const panelAttrs = computed<Record<string, string>>(() => {
   return attrs;
 });
 const targetVersion = ref(0);
-const to = computed(() => {
-  void targetVersion.value;
-  return resolveOverlayContainer('popup', props.appendTo);
-});
+const to = useOverlayContainer('popup', () => props.appendTo);
 const popupRoot = ref<HTMLElement | null>(null);
 const active = ref(Boolean(props.open || props.inline));
 const managedZIndex = useZIndex(
