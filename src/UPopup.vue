@@ -136,13 +136,13 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useComponentProps } from '@uilo/kit-config';
 import { useOverlayContainer, useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import UPopupMask from './UPopupMask.vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   position: 'center',
   mask: true,
   closeOnBackdrop: true,
@@ -155,7 +155,8 @@ const props = withDefaults(defineProps<Props>(), {
   ariaLive: 'off',
 });
 const emit = defineEmits<Emits>();
-const size = useComponentSize(props, ['sm', 'md', 'lg', 'auto']);
+const props = useComponentProps('UPopup', rawProps);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg', 'auto'], 'UPopup');
 defineSlots<Slots>();
 
 const FOCUSABLE =
@@ -330,7 +331,7 @@ defineExpose({ root: popupRoot, panel, requestClose });
           v-if="open || inline"
           ref="panel"
           class="u-popup__panel"
-          :class="[`u-popup__panel--${size}`, panelClass]"
+          :class="[`u-popup__panel--${resolvedSize}`, panelClass]"
           :style="resolvedPanelStyle"
           v-bind="panelAttrs"
           tabindex="-1"

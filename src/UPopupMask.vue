@@ -1,11 +1,13 @@
 <script setup lang="ts">
-withDefaults(defineProps<{ open?: boolean }>(), { open: false });
+import { useComponentProps } from '@uilo/kit-config';
+const rawProps = withDefaults(defineProps<{ open?: boolean }>(), { open: false });
 const emit = defineEmits<{ click: [event: MouseEvent] }>();
+const props = useComponentProps('UPopupMask', rawProps);
 </script>
 
 <template>
   <Transition name="u-mask">
-    <div v-if="open" class="u-mask" aria-hidden="true" @click="emit('click', $event)" />
+    <div v-if="props.open" class="u-mask" aria-hidden="true" @click="emit('click', $event)" />
   </Transition>
 </template>
 

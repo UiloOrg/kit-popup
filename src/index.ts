@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UPopup } from './UPopup.vue';
 export type {
   Emits as PopupEmits,
