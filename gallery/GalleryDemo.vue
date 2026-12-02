@@ -1,92 +1,79 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
 import { UPopup } from '@uilo/kit-popup';
 </script>
 
 <template>
   <div class="gallery-demo">
-    <div class="wide">
-      <UPopup inline :open="true" position="center" size="sm">浮层内容</UPopup>
-    </div>
+    <UPopup inline :open="true" position="center">
+      <span class="gallery-demo__title">确认操作</span>
+      <span class="gallery-demo__text">内容会立即生效。</span>
+      <div class="gallery-demo__actions">
+        <UButton size="sm">取消</UButton>
+        <UButton size="sm" variant="primary">确定</UButton>
+      </div>
+    </UPopup>
   </div>
 </template>
 
 <style scoped>
 .gallery-demo {
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--uilo-space-2);
-  width: 180px;
-  padding: var(--uilo-space-3);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-sm);
-}
-
-.gallery-demo > * {
-  flex-shrink: 0;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
-}
-
-.block {
   position: relative;
-  width: 100%;
-  height: 64px;
-}
-
-.media {
-  width: 100%;
-}
-
-.bar {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-12);
-}
-
-.cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-brand-100);
-  color: var(--uilo-color-brand-700);
-  font-size: var(--uilo-font-size-12);
+  width: 200px;
+  padding: var(--uilo-space-2);
+  overflow: hidden;
+  border-radius: var(--uilo-radius-lg);
+  background-color: var(--uilo-color-bg-subtle);
 }
 
-.wide {
+.gallery-demo::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-color: color-mix(in oklch, var(--uilo-color-text-primary) 16%, transparent);
+}
+
+.gallery-demo :deep(.u-popup) {
+  position: relative;
+  z-index: 1;
+  width: 172px;
+}
+
+.gallery-demo :deep(.u-popup__panel) {
   width: 100%;
+  padding: var(--uilo-space-2);
+  border-radius: var(--uilo-radius-md);
+  box-shadow: var(--uilo-shadow-lg);
 }
 
-.caption {
+.gallery-demo__title {
+  display: block;
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
+.gallery-demo__text {
+  display: block;
+  margin-top: var(--uilo-space-1);
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }
 
-.block__lines {
+.gallery-demo__actions {
   display: flex;
-  flex-direction: column;
-  gap: var(--uilo-space-1);
-  padding: var(--uilo-space-2);
+  gap: var(--uilo-space-2);
+  margin-top: var(--uilo-space-2);
+  justify-content: flex-end;
 }
 
-.block__lines i {
-  height: var(--uilo-space-1);
-  border-radius: var(--uilo-radius-full);
-  background: var(--uilo-color-border-subtle);
-}
-
-.block__lines i:last-child {
-  width: 60%;
+.gallery-demo__actions :deep(.u-button) {
+  height: 24px;
+  padding: 0 var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
 }
 </style>

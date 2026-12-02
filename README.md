@@ -308,7 +308,7 @@ const second = ref(false);
 | `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | Mount target; defaults to the global overlay container.                      |
 | `position?`        | `PopupPosition \| undefined`                                           | `'center'` | Panel placement.                                                             |
 | `size?`            | `PopupSize \| undefined`                                               | `'md'`     | Panel size; auto fits the content; falls back to the global config, then md. |
-| `width?`           | `string \| number \| undefined`                                        | `—`        | —                                                                            |
+| `width?`           | `string \| number \| undefined`                                        | `—`        | Panel width overriding the preset; numbers are pixels.                       |
 | `height?`          | `string \| number \| undefined`                                        | `—`        | Panel height for top and bottom placements; numbers are pixels.              |
 | `mask?`            | `boolean \| undefined`                                                 | `true`     | Render the backdrop.                                                         |
 | `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | Close when the backdrop is clicked.                                          |
