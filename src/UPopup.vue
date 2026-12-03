@@ -346,7 +346,7 @@ defineExpose({ root: popupRoot, panel, requestClose });
 <style scoped>
 .u-popup {
   position: fixed;
-  z-index: var(--uilo-z-modal, 3000);
+  z-index: var(--uilo-z-modal);
   inset: 0;
   display: flex;
   padding: var(--uilo-space-4);
@@ -445,6 +445,8 @@ defineExpose({ root: popupRoot, panel, requestClose });
 .u-popup.is-inline .u-popup__panel {
   z-index: auto;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   max-height: none;
   border-radius: var(--uilo-radius-md);
   box-shadow: none;
@@ -493,6 +495,34 @@ defineExpose({ root: popupRoot, panel, requestClose });
 .u-popup-right-leave-to {
   opacity: 0;
   transform: translateX(100%);
+}
+
+/* 手机触屏：居中弹窗改为底部抽屉，避免小屏缩小居中 */
+@media (pointer: coarse) and (width < 640px) {
+  .u-popup--center {
+    align-items: flex-end;
+    padding: 0 0 var(--uilo-safe-area-bottom);
+  }
+
+  .u-popup--center .u-popup__panel {
+    width: 100%;
+    max-width: 100%;
+    max-height: min(90vh, 90dvh);
+    border-radius: var(--uilo-radius-xl) var(--uilo-radius-xl) 0 0;
+    overscroll-behavior: contain;
+  }
+
+  .u-popup--top,
+  .u-popup--bottom {
+    padding: 0;
+    padding-bottom: var(--uilo-safe-area-bottom);
+  }
+
+  .u-popup--top .u-popup__panel,
+  .u-popup--bottom .u-popup__panel {
+    max-height: min(90vh, 90dvh);
+    overscroll-behavior: contain;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
