@@ -165,10 +165,12 @@ const FOCUSABLE =
 const resolvedPanelStyle = computed(() => {
   const style: Record<string, string | number> = { ...(props.panelStyle ?? {}) };
   if (props.width !== undefined) {
-    style.width = typeof props.width === 'number' ? `${props.width}px` : props.width;
+    style.width =
+      typeof props.width === 'number' ? `calc(${props.width} * var(--uilo-unit))` : props.width;
   }
   if (props.height !== undefined) {
-    style.height = typeof props.height === 'number' ? `${props.height}px` : props.height;
+    style.height =
+      typeof props.height === 'number' ? `calc(${props.height} * var(--uilo-unit))` : props.height;
   }
   return Object.keys(style).length > 0 ? style : undefined;
 });
@@ -359,7 +361,7 @@ defineExpose({ root: popupRoot, panel, requestClose });
   flex-direction: column;
   max-height: calc(100vh - var(--uilo-space-8));
   overflow: auto;
-  border: 1px solid var(--uilo-color-border-default);
+  border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);
   background: var(--uilo-color-bg-surface);
   box-shadow: var(--uilo-shadow-lg);
@@ -408,15 +410,15 @@ defineExpose({ root: popupRoot, panel, requestClose });
 }
 
 .u-popup__panel--sm {
-  width: min(var(--uilo-popup-width-sm, 360px), 100%);
+  width: min(var(--uilo-popup-width-sm, var(--uilo-size-360)), 100%);
 }
 
 .u-popup__panel--md {
-  width: min(var(--uilo-popup-width-md, 480px), 100%);
+  width: min(var(--uilo-popup-width-md, var(--uilo-size-480)), 100%);
 }
 
 .u-popup__panel--lg {
-  width: min(var(--uilo-popup-width-lg, 640px), 100%);
+  width: min(var(--uilo-popup-width-lg, var(--uilo-size-640)), 100%);
 }
 
 .u-popup__panel--auto {
