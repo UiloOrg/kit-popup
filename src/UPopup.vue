@@ -59,6 +59,11 @@ export interface Props {
    */
   trapFocus?: boolean | undefined;
   /**
+   * 打开时的初始焦点：`first` 聚焦第一个可聚焦元素，`panel` 聚焦面板容器。
+   * @default 'first'
+   */
+  initialFocus?: 'first' | 'panel' | undefined;
+  /**
    * 关闭前拦截；返回 false 阻止关闭。
    */
   beforeClose?: (() => boolean | Promise<boolean>) | undefined;
@@ -138,6 +143,7 @@ export interface Expose {
 <script setup lang="ts">
 import { useComponentSize, useComponentProps } from '@uilo/kit-config';
 import { useOverlayContainer, useScrollLock, useZIndex } from '@uilo/kit-overlay';
+import { px } from '@uilo/kit-unit';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import UPopupMask from './UPopupMask.vue';
@@ -149,6 +155,7 @@ const rawProps = withDefaults(defineProps<Props>(), {
   closeOnEscape: true,
   lockScroll: true,
   trapFocus: true,
+  initialFocus: 'first',
   flush: false,
   inline: false,
   role: 'dialog',
@@ -165,12 +172,10 @@ const FOCUSABLE =
 const resolvedPanelStyle = computed(() => {
   const style: Record<string, string | number> = { ...(props.panelStyle ?? {}) };
   if (props.width !== undefined) {
-    style.width =
-      typeof props.width === 'number' ? `calc(${props.width} * var(--uilo-unit))` : props.width;
+    style.width = typeof props.width === 'number' ? px(props.width) : props.width;
   }
   if (props.height !== undefined) {
-    style.height =
-      typeof props.height === 'number' ? `calc(${props.height} * var(--uilo-unit))` : props.height;
+    style.height = typeof props.height === 'number' ? px(props.height) : props.height;
   }
   return Object.keys(style).length > 0 ? style : undefined;
 });
@@ -277,6 +282,11 @@ const onBackdrop = (): void => {
   if (props.closeOnBackdrop) void requestClose();
 };
 
+const focusOnOpen = (): void => {
+  if (props.initialFocus === 'panel') panel.value?.focus();
+  else (focusables()[0] ?? panel.value)?.focus();
+};
+
 watch(
   () => props.open,
   async (open) => {
@@ -292,7 +302,7 @@ watch(
       restoreTarget = document.activeElement as HTMLElement | null;
       document.addEventListener('keydown', onKeydown);
       await nextTick();
-      (focusables()[0] ?? panel.value)?.focus();
+      focusOnOpen();
     } else {
       document.removeEventListener('keydown', onKeydown);
       restoreTarget?.focus?.();
@@ -360,6 +370,7 @@ defineExpose({ root: popupRoot, panel, requestClose });
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - var(--uilo-space-8));
+  max-height: calc(100dvh - var(--uilo-space-8));
   overflow: auto;
   border: var(--uilo-border-width-hairline) solid var(--uilo-color-border-default);
   border-radius: var(--uilo-radius-lg);

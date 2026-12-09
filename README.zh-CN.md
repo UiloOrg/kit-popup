@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UPopup 弹层
 
 [English](https://github.com/UiloOrg/kit-popup/blob/main/README.md) | 简体中文
@@ -300,31 +307,32 @@ const second = ref(false);
 
 ### 属性
 
-| 属性               | 类型                                                                   | 默认值     | 说明                                                               |
-| ------------------ | ---------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------ |
-| `open`             | `boolean`                                                              | `—`        | 是否打开。                                                         |
-| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | 挂载位置；默认使用全局 overlay 容器。                              |
-| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | 面板位置。                                                         |
-| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。 |
-| `width?`           | `string \| number \| undefined`                                        | `—`        | 面板宽度，覆盖尺寸预设；数字按像素处理。                           |
-| `height?`          | `string \| number \| undefined`                                        | `—`        | 面板高度，用于上下方向的面板；数字按像素处理。                     |
-| `mask?`            | `boolean \| undefined`                                                 | `true`     | 是否渲染遮罩。                                                     |
-| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | 点击遮罩关闭。                                                     |
-| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | 按 Esc 关闭。                                                      |
-| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | 打开时锁定页面滚动。                                               |
-| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | 焦点限制在面板内，关闭后恢复原焦点。                               |
-| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | 关闭前拦截；返回 false 阻止关闭。                                  |
-| `inline?`          | `boolean \| undefined`                                                 | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。                         |
-| `label?`           | `string \| undefined`                                                  | `—`        | 面板可访问名称。                                                   |
-| `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                     |
-| `describedby?`     | `string \| undefined`                                                  | `—`        | 由说明元素 id 指定可访问描述。                                     |
-| `ariaAtomic?`      | `boolean \| undefined`                                                 | `false`    | 是否原子播报实时区域内容。                                         |
-| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                         |
-| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                     |
-| `flush?`           | `boolean \| undefined`                                                 | `false`    | 贴边显示：移除根层内边距与面板圆角，用于抽屉等贴边浮层。           |
-| `panelClass?`      | `string \| undefined`                                                  | `—`        | 面板附加类名。                                                     |
-| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | 面板附加内联样式。                                                 |
-| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | 根层 z-index；默认使用 `--uilo-z-modal`。                          |
+| 属性               | 类型                                                                   | 默认值     | 说明                                                                   |
+| ------------------ | ---------------------------------------------------------------------- | ---------- | ---------------------------------------------------------------------- |
+| `open`             | `boolean`                                                              | `—`        | 是否打开。                                                             |
+| `appendTo?`        | `OverlayTarget \| undefined`                                           | `—`        | 挂载位置；默认使用全局 overlay 容器。                                  |
+| `position?`        | `PopupPosition \| undefined`                                           | `'center'` | 面板位置。                                                             |
+| `size?`            | `PopupSize \| undefined`                                               | `'md'`     | 面板尺寸；`auto` 由内容决定，未传入时跟随全局配置，未配置回退 md。     |
+| `width?`           | `string \| number \| undefined`                                        | `—`        | 面板宽度，覆盖尺寸预设；数字按像素处理。                               |
+| `height?`          | `string \| number \| undefined`                                        | `—`        | 面板高度，用于上下方向的面板；数字按像素处理。                         |
+| `mask?`            | `boolean \| undefined`                                                 | `true`     | 是否渲染遮罩。                                                         |
+| `closeOnBackdrop?` | `boolean \| undefined`                                                 | `true`     | 点击遮罩关闭。                                                         |
+| `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | 按 Esc 关闭。                                                          |
+| `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | 打开时锁定页面滚动。                                                   |
+| `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | 焦点限制在面板内，关闭后恢复原焦点。                                   |
+| `initialFocus?`    | `'first' \| 'panel' \| undefined`                                      | `'first'`  | 打开时的初始焦点：`first` 聚焦第一个可聚焦元素，`panel` 聚焦面板容器。 |
+| `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | 关闭前拦截；返回 false 阻止关闭。                                      |
+| `inline?`          | `boolean \| undefined`                                                 | `false`    | 内联渲染在文档流中，用于文档或嵌入式预览。                             |
+| `label?`           | `string \| undefined`                                                  | `—`        | 面板可访问名称。                                                       |
+| `labelledby?`      | `string \| undefined`                                                  | `—`        | 由标题元素 id 指定可访问名称。                                         |
+| `describedby?`     | `string \| undefined`                                                  | `—`        | 由说明元素 id 指定可访问描述。                                         |
+| `ariaAtomic?`      | `boolean \| undefined`                                                 | `false`    | 是否原子播报实时区域内容。                                             |
+| `role?`            | `'dialog' \| 'alertdialog' \| 'status' \| 'presentation' \| undefined` | `'dialog'` | 面板语义。                                                             |
+| `ariaLive?`        | `'off' \| 'polite' \| 'assertive' \| undefined`                        | `'off'`    | 实时区域类型。                                                         |
+| `flush?`           | `boolean \| undefined`                                                 | `false`    | 贴边显示：移除根层内边距与面板圆角，用于抽屉等贴边浮层。               |
+| `panelClass?`      | `string \| undefined`                                                  | `—`        | 面板附加类名。                                                         |
+| `panelStyle?`      | `Record<string, string \| number> \| undefined`                        | `—`        | 面板附加内联样式。                                                     |
+| `zIndex?`          | `number \| string \| undefined`                                        | `—`        | 根层 z-index；默认使用 `--uilo-z-modal`。                              |
 
 ### 事件
 

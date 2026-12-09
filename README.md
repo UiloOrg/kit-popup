@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UPopup Popup
 
 English | [简体中文](https://github.com/UiloOrg/kit-popup/blob/main/README.zh-CN.md)
@@ -315,6 +322,7 @@ const second = ref(false);
 | `closeOnEscape?`   | `boolean \| undefined`                                                 | `true`     | Close on Escape.                                                             |
 | `lockScroll?`      | `boolean \| undefined`                                                 | `true`     | Lock page scroll while open.                                                 |
 | `trapFocus?`       | `boolean \| undefined`                                                 | `true`     | Trap focus inside the panel and restore it on close.                         |
+| `initialFocus?`    | `'first' \| 'panel' \| undefined`                                      | `'first'`  | —                                                                            |
 | `beforeClose?`     | `(() => boolean \| Promise<boolean>) \| undefined`                     | `—`        | Intercept closing; return false to keep it open.                             |
 | `inline?`          | `boolean \| undefined`                                                 | `false`    | Render inline in the document flow for docs or previews.                     |
 | `label?`           | `string \| undefined`                                                  | `—`        | Accessible name for the panel.                                               |
