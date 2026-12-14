@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-popup/blob/main/README.z
 
 Popup primitive for mask, placement, transition, scroll lock and focus.
 
-- Category：Overlay
-- Since：0.1.0
-- Repository：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
-- Documentation：[uilo.dev/components/popup](https://uilo.dev/components/popup)
+- Category: Overlay
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
+- Documentation: [uiloorg.github.io/kit/components/popup](https://uiloorg.github.io/kit/components/popup)
 
 ## Install
 
