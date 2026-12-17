@@ -307,8 +307,8 @@ watch(
       document.removeEventListener('keydown', onKeydown);
       restoreTarget?.focus?.();
       restoreTarget = null;
-      await nextTick();
       const duration = transitionDuration(panel.value);
+      await nextTick();
       if (duration <= 0) emitClosed();
       else closedTimer = setTimeout(emitClosed, duration + 50);
     }
