@@ -12,7 +12,6 @@
 独立淡入淡出遮罩、位置、过渡、滚动锁与焦点管理的弹层基元。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-popup](https://github.com/UiloOrg/kit-popup)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/popup](https://uiloorg.github.io/kit/zh-CN/components/popup)
 
