@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-popup",
   "version": "1.0.0",
-  "description": "Uilo 前端基础库 UPopup 弹层基元",
+  "description": "UPopup overlay primitive for the Uilo frontend base library",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
