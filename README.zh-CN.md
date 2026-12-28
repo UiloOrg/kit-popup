@@ -356,14 +356,6 @@ const second = ref(false);
 
 ### 类型定义
 
-#### `OverlayTarget`
-
-浮层挂载目标：元素、选择器或 null（默认 overlay 容器）。
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
 #### `PopupPosition`
 
 弹层位置。

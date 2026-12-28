@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-popup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "UPopup overlay primitive for the Uilo frontend base library",
   "type": "module",
   "main": "./dist/index.js",

@@ -358,14 +358,6 @@ const second = ref(false);
 
 ### Type definitions
 
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
 #### `PopupPosition`
 
 Popup placement.
