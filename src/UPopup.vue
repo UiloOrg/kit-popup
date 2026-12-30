@@ -285,6 +285,14 @@ const onBackdrop = (): void => {
 const focusOnOpen = (): void => {
   if (props.initialFocus === 'panel') panel.value?.focus();
   else (focusables()[0] ?? panel.value)?.focus();
+  if (panel.value?.contains(document.activeElement)) return;
+  if (typeof requestAnimationFrame !== 'function') return;
+  requestAnimationFrame(() => {
+    if (!props.open || props.inline || !panel.value?.isConnected) return;
+    if (panel.value.contains(document.activeElement)) return;
+    if (props.initialFocus === 'panel') panel.value.focus();
+    else (focusables()[0] ?? panel.value).focus();
+  });
 };
 
 watch(
