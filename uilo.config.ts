@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/popup',
       category: { 'zh-CN': '浮层', 'en-US': 'Overlay' },
+      since: '1.0.1',
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
         dark: '/brand/uilo-kit-lockup-dark.svg',
